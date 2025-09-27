@@ -1,6 +1,6 @@
 # Bank Backoffice Angular
 
-Uma aplicação Angular para gerenciamento bancário, construída com microfrontends, componentes standalone, Design System e boas práticas de performance e escalabilidade.
+Uma aplicação Angular para gerenciamento bancário, componentes standalone, Design System e boas práticas de performance e escalabilidade.
 
 ## Tecnologias utilizadas
 
@@ -11,8 +11,6 @@ Angular Material
 NxJS (monorepo e microfrontends)
 
 RxJS
-
-NxJS (para microfrontends)
 
 Jest (testes unitários)
 
