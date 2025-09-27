@@ -1,0 +1,48 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <mat-dialog-content>
+    <mat-form-field appearance="fill">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="name" />
+      <mat-error *ngIf="name?.hasError('required')"
+        >Nome é obrigatório</mat-error
+      >
+      <mat-error *ngIf="name?.hasError('minlength')"
+        >Mínimo 2 caracteres</mat-error
+      >
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Conta</mat-label>
+      <input
+        matInput
+        formControlName="accountNumber"
+        (input)="formatAccount($event)"
+      />
+      <mat-error *ngIf="accountNumber?.hasError('required')"
+        >Conta é obrigatória</mat-error
+      >
+      <mat-error *ngIf="accountNumber?.hasError('pattern')"
+        >Formato inválido</mat-error
+      >
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Saldo</mat-label>
+      <input
+        matInput
+        formControlName="balance"
+        (input)="formatBalance($event)"
+      />
+      <mat-error *ngIf="balance?.hasError('required')"
+        >Saldo é obrigatório</mat-error
+      >
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button color="warn" type="button" (click)="onCancel()">
+      Cancelar
+    </button>
+    <button mat-flat-button color="warn" type="submit">Criar</button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,83 @@
+<div class="main-container">
+  <mat-nav-list class="sidebar">
+    <mat-list-item
+      *ngFor="let option of menuOptions"
+      (click)="selectMenu(option)"
+    >
+      <span mat-line>{{ option.label }}</span>
+    </mat-list-item>
+  </mat-nav-list>
+
+  <div class="content">
+    <div class="cards-container">
+      <mat-card class="card saldo">
+        <h3>Saldo Total</h3>
+        <p>{{ totalBalance }}</p>
+      </mat-card>
+
+      <mat-card class="card total-contas">
+        <h3>Total de Contas</h3>
+        <p>{{ totalAccounts }}</p>
+      </mat-card>
+    </div>
+
+    <div class="table-container">
+      <table
+        mat-table
+        [dataSource]="dataSource"
+        matSort
+        class="mat-elevation-z8"
+      >
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Nome</th>
+          <td mat-cell *matCellDef="let account">{{ account.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="accountNumber">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Conta</th>
+          <td mat-cell *matCellDef="let account">
+            {{ account.accountNumber | accountMask }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="balance">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Saldo</th>
+          <td mat-cell *matCellDef="let account">
+            {{ formatBalance(account.balance) }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Ações</th>
+          <td mat-cell *matCellDef="let account">
+            <button mat-icon-button color="warn" (click)="editAccount(account)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button
+              mat-icon-button
+              color="warn"
+              (click)="deleteAccount(account.id)"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+
+      <div class="add-account">
+        <button mat-flat-button color="warn" (click)="createAccount()">
+          <mat-icon>person_add</mat-icon>
+          Nova Conta
+        </button>
+      </div>
+
+      <mat-paginator
+        [pageSizeOptions]="[5, 10, 25]"
+        showFirstLastButtons
+      ></mat-paginator>
+    </div>
+  </div>
+</div>

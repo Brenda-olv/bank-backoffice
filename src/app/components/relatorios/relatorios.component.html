@@ -1,0 +1,19 @@
+<div class="container">
+  <h2>Relatórios</h2>
+  <div class="cards">
+    <mat-card class="card">
+      <h3>Total de Transações</h3>
+      <p>{{ totalTransactions }}</p>
+    </mat-card>
+
+    <mat-card class="card">
+      <h3>Total Créditos</h3>
+      <p>{{ totalCredits | currency : 'BRL' }}</p>
+    </mat-card>
+
+    <mat-card class="card">
+      <h3>Total Débitos</h3>
+      <p>{{ totalDebits | currency : 'BRL' }}</p>
+    </mat-card>
+  </div>
+</div>

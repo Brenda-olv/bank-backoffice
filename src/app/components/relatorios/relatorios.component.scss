@@ -1,0 +1,35 @@
+.container {
+  padding: 20px;
+
+  h2 {
+    color: #e53935;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .cards {
+    display: flex;
+    gap: 20px;
+
+    .card {
+      flex: 1;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+
+      h3 {
+        font-size: 1.2rem;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      p {
+        font-size: 1.6rem;
+        font-weight: bold;
+        color: #e53935;
+        margin: 0;
+      }
+    }
+  }
+}
